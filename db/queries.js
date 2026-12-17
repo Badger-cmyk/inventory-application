@@ -1,0 +1,21 @@
+import pool from './pool.js';
+
+async function getAllInstruments(){
+    const query = `
+        SELECT
+            instruments.*,
+            instrument_types.name AS instrument_type,
+            categories.name AS category
+        FROM instruments
+        JOIN instrument_types
+            ON instruments.instrument_type_id = instrument_types.id
+        JOIN categories
+            ON instrument_types.category_id = categories.id;
+    `
+    const { rows } = await pool.query(query);
+    return rows;
+}
+
+export {
+    getAllInstruments
+};
