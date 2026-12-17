@@ -1,4 +1,4 @@
-import { getAllCategories, getInstrumentsByCategory } from '../db/queries.js';
+import { getAllCategories, getCategoryById, getInstrumentsByCategory } from '../db/queries.js';
 
 export async function homepageGet(req,res) {
     const categories = await getAllCategories();
@@ -7,10 +7,23 @@ export async function homepageGet(req,res) {
 }
 
 export async function categoryGet(req,res){
-    const categoryId = req.params.categoryId;
-    const categoryInstruments = await getInstrumentsByCategory(categoryId);
-    const categoryName = categoryInstruments[0].category;
+    const category = await getCategoryById(req.params.categoryId)
 
-    res.render('category', { categoryInstruments: categoryInstruments, categoryName: categoryName });
+    if(!category){
+        return res.status(404).send('Category not found');
+    }
+
+    const categoryInstruments = await getInstrumentsByCategory(req.params.categoryId);
+    let message = null;
+
+    if(categoryInstruments.length === 0){
+        message = 'No instruments found in this category.';
+    }
+
+    res.render('category', {
+        categoryInstruments: categoryInstruments,
+        categoryName: category.name,
+        message: message
+    })
 }
 

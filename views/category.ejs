@@ -9,6 +9,10 @@
 <body>
     <h1><%= categoryName %></h1>
 
+    <% if(message) { %>
+        <p><%= message %></p>
+    <% } %>
+
     <% categoryInstruments.forEach((instrument) => { %>
         <div class="instrument">
             <h2><%= instrument.brand %> <%= instrument.model %></h2>

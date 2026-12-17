@@ -24,6 +24,16 @@ async function getAllCategories(){
     return rows;
 }
 
+async function getCategoryById(categoryId){
+    const query = `
+        SELECT * FROM categories
+        WHERE id = $1;
+    `
+
+    const { rows } = await pool.query(query, [categoryId]);
+    return rows[0];
+}
+
 async function getInstrumentsByCategory(categoryId){
     const query = `
         SELECT
@@ -44,5 +54,6 @@ async function getInstrumentsByCategory(categoryId){
 export {
     getAllInstruments,
     getAllCategories,
+    getCategoryById,
     getInstrumentsByCategory    
 };
