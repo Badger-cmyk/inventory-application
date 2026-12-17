@@ -1,8 +1,8 @@
-import { getAllInstruments } from '../db/queries.js';
+import { getAllInstruments, getAllCategories } from '../db/queries.js';
 
 export async function homepageGet(req,res) {
-    const instruments = await getAllInstruments();
+    const categories = await getAllCategories();
 
-    res.render('index', { instruments: instruments });
+    res.render('index', { categories: categories });
 }
 

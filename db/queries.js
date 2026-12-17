@@ -16,6 +16,15 @@ async function getAllInstruments(){
     return rows;
 }
 
+async function getAllCategories(){
+    const query = `
+        SELECT * FROM categories;
+    `
+    const { rows } = await pool.query(query);
+    return rows;
+}
+
 export {
-    getAllInstruments
+    getAllInstruments,
+    getAllCategories   
 };
