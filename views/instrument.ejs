@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrument Details</title>
+</head>
+<body>
+    <a href="/categories/<%= instrument.category_id %>">Back to Category</a>
+
+    <h1><%= instrument.brand %> <%= instrument.model %></h1>
+    <p><%= instrument.instrument_type %></p>
+    <p><%= instrument.category %></p>
+    <p><%= instrument.description %></p>
+    <p><%= instrument.price %></p>
+    <p><%= instrument.stock_quantity %> units in stock</p>
+</body>
+</html>

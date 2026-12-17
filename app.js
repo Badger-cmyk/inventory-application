@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 
 import indexRouter from './routes/indexRouter.js';
 import categoryRouter from './routes/categoryRouter.js';
+import instrumentRouter from './routes/instrumentRouter.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -22,6 +23,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/', indexRouter);
 app.use('/categories', categoryRouter);
+app.use('/instruments', instrumentRouter);
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);

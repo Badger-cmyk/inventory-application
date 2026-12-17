@@ -51,9 +51,28 @@ async function getInstrumentsByCategory(categoryId){
     return rows;
 }
 
+async function getInstrumentById(instrumentId){
+    const query = `
+        SELECT
+            instruments.*,
+            instrument_types.name AS instrument_type,
+            categories.name AS category,
+            categories.id AS category_id
+        FROM instruments
+        JOIN instrument_types
+            ON instruments.instrument_type_id = instrument_types.id
+        JOIN categories
+            ON instrument_types.category_id = categories.id
+            WHERE instruments.id = $1;
+    `
+    const { rows } = await pool.query(query, [instrumentId]);
+    return rows[0];
+}
+
 export {
     getAllInstruments,
     getAllCategories,
     getCategoryById,
-    getInstrumentsByCategory    
+    getInstrumentsByCategory,
+    getInstrumentById
 };
