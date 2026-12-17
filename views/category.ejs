@@ -7,6 +7,7 @@
     <title>Instrument Store</title>
 </head>
 <body>
+    <a href="/">Back to Home</a>
     <h1><%= categoryName %></h1>
 
     <% if(message) { %>
@@ -15,7 +16,9 @@
 
     <% categoryInstruments.forEach((instrument) => { %>
         <div class="instrument">
-            <h2><%= instrument.brand %> <%= instrument.model %></h2>
+            <a href="/instruments/<%= instrument.id %>">
+                <h2><%= instrument.brand %> <%= instrument.model %></h2>
+            </a>
             <p>Type: <%= instrument.instrument_type %></p>
             <p>Category: <%= instrument.category %></p>
             <p>Price: <%= instrument.price %></p>
