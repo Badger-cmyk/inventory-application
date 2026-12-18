@@ -69,10 +69,19 @@ async function getInstrumentById(instrumentId){
     return rows[0];
 }
 
+async function getAllInstrumentTypes(){
+    const query = `
+        SELECT * FROM instrument_types;
+    `
+    const { rows } = await pool.query(query);
+    return rows;
+}   
+
 export {
     getAllInstruments,
     getAllCategories,
     getCategoryById,
     getInstrumentsByCategory,
-    getInstrumentById
+    getInstrumentById,
+    getAllInstrumentTypes
 };

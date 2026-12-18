@@ -1,8 +1,10 @@
 import { Router } from 'express';
 
-import { instrumentsGet } from '../controllers/instrumentController.js';
+import { instrumentsGet, instrumentNewGet } from '../controllers/instrumentController.js';
 
 const instrumentRouter = Router();
+
+instrumentRouter.get('/new', instrumentNewGet)
 
 instrumentRouter.get('/:instrumentId', instrumentsGet);
 
