@@ -77,11 +77,38 @@ async function getAllInstrumentTypes(){
     return rows;
 }   
 
+async function insertInstrument(instrumentData){
+    const query = `
+        INSERT INTO instruments (
+            brand, 
+            model, 
+            instrument_type_id, 
+            description, 
+            price, 
+            stock_quantity
+        )
+        VALUES ($1, $2, $3, $4, $5, $6)
+        RETURNING id;
+    ` 
+
+    const { rows } = await pool.query(query, [
+        instrumentData.brand,
+        instrumentData.model,
+        instrumentData.instrument_type_id,
+        instrumentData.description,
+        instrumentData.price,
+        instrumentData.stock_quantity
+    ]);
+    
+    return rows[0];
+}
+
 export {
     getAllInstruments,
     getAllCategories,
     getCategoryById,
     getInstrumentsByCategory,
     getInstrumentById,
-    getAllInstrumentTypes
+    getAllInstrumentTypes,
+    insertInstrument
 };

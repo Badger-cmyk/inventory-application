@@ -1,4 +1,4 @@
-import { getInstrumentById, getAllInstrumentTypes } from '../db/queries.js';
+import { getInstrumentById, getAllInstrumentTypes, insertInstrument } from '../db/queries.js';
 
 export async function instrumentsGet(req, res) {
     const instrumentId = req.params.instrumentId;
@@ -17,4 +17,12 @@ export async function instrumentNewGet(req,res){
     const instrumentTypes = await getAllInstrumentTypes();
 
     res.render('instrumentForm', {instrumentTypes: instrumentTypes});
+}
+
+export async function instrumentNewPost(req,res){
+    const instrumentData = req.body;
+
+    const instrument = await insertInstrument(instrumentData);
+
+    res.redirect(`/instruments/${instrument.id}`);
 }

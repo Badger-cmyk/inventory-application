@@ -11,7 +11,6 @@ CREATE TABLE instrument_types (
 
 CREATE TABLE instruments (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
     brand VARCHAR(100) NOT NULL,
     model VARCHAR(100) NOT NULL,
     description TEXT NOT NULL,
