@@ -1,4 +1,4 @@
-import { getInstrumentById, getAllInstrumentTypes, insertInstrument, updateInstrument } from '../db/queries.js';
+import { getInstrumentById, getAllInstrumentTypes, insertInstrument, updateInstrument, deleteInstrument } from '../db/queries.js';
 
 export async function instrumentsGet(req, res) {
     const instrumentId = req.params.instrumentId;
@@ -54,4 +54,18 @@ export async function instrumentUpdatePost(req,res){
     }
 
     res.redirect(`/instruments/${updatedInstrument.id}`);
+}
+
+export async function instrumentDeletePost(req,res){
+    const instrumentId = req.params.instrumentId;
+
+    const instrument = await getInstrumentById(instrumentId);
+
+    if (!instrument) {
+        return res.status(404).send('Instrument not found');
+    }
+
+    await deleteInstrument(instrumentId);
+
+   res.redirect(`/categories/${instrument.category_id}`);
 }

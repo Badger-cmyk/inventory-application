@@ -130,6 +130,17 @@ async function updateInstrument(instrumentId, instrumentData){
     return rows[0];
 }
 
+async function deleteInstrument(instrumentId){
+    const query = `
+        DELETE FROM instruments
+        WHERE id = $1
+        RETURNING id;    
+    `;
+    
+    const { rows } = await pool.query(query, [instrumentId]);
+    return rows[0];
+}
+
 export {
     getAllInstruments,
     getAllCategories,
@@ -138,5 +149,6 @@ export {
     getInstrumentById,
     getAllInstrumentTypes,
     insertInstrument,
-    updateInstrument
+    updateInstrument,
+    deleteInstrument
 };
