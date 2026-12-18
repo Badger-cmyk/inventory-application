@@ -103,6 +103,33 @@ async function insertInstrument(instrumentData){
     return rows[0];
 }
 
+async function updateInstrument(instrumentId, instrumentData){
+    const query = `
+        UPDATE instruments
+        SET
+            brand = $1,
+            model = $2,
+            instrument_type_id = $3,
+            description = $4,
+            price = $5,
+            stock_quantity = $6
+        WHERE id = $7
+        RETURNING id;
+    `;
+
+    const { rows } = await pool.query(query, [
+        instrumentData.brand,
+        instrumentData.model,
+        instrumentData.instrument_type_id,
+        instrumentData.description,
+        instrumentData.price,
+        instrumentData.stock_quantity,
+        instrumentId
+    ]);
+
+    return rows[0];
+}
+
 export {
     getAllInstruments,
     getAllCategories,
@@ -110,5 +137,6 @@ export {
     getInstrumentsByCategory,
     getInstrumentById,
     getAllInstrumentTypes,
-    insertInstrument
+    insertInstrument,
+    updateInstrument
 };

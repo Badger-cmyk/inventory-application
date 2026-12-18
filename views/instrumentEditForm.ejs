@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="/styles.css">
+	<title>Edit Instrument</title>
+</head>
+<body>
+	<h1>Edit Instrument</h1>
+	<form action="/instruments/<%= instrument.id %>/update" method="POST">
+		<label for="brand">Brand:</label>
+		<input type="text" name="brand" id="brand" value="<%= instrument.brand %>" required><br>
+
+		<label for="model">Model:</label>
+		<input type="text" name="model" id="model" value="<%= instrument.model %>" required><br>
+
+		<label for="instrument_type_id">Instrument Type:</label>
+		<select name="instrument_type_id" id="instrument_type_id" required>
+			<% instrumentTypes.forEach((instrumentType) => { %>
+				<option value="<%= instrumentType.id %>" <%= instrumentType.id === instrument.instrument_type_id ? 'selected' : '' %>>
+					<%= instrumentType.name %>
+				</option>
+			<% }) %>
+		</select><br>
+
+		<label for="description">Description:</label>
+		<textarea name="description" id="description" rows="5" required><%= instrument.description %></textarea><br>
+
+		<label for="price">Price:</label>
+		<input type="number" name="price" id="price" value="<%= instrument.price %>" min="0.01" step="0.01" required><br>
+
+		<label for="stock_quantity">Stock Quantity:</label>
+		<input type="number" name="stock_quantity" id="stock_quantity" value="<%= instrument.stock_quantity %>" min="0" step="1" required><br>
+
+		<button type="submit">Save Changes</button>
+	</form>
+</body>
+</html>
