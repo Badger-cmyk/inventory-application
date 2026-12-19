@@ -7,24 +7,38 @@
     <title>New Instrument</title>
 </head>
 <body>
+    <% if (locals.errors) { %>
+        <ul>
+            <% locals.errors.forEach((error) => { %>
+                <li><%= error.msg %></li>
+            <% }) %>    
+        </ul>
+    <% } %>
+
     <form action="/instruments/new" method="POST">
         <label for="brand">Brand:</label>
-        <input type="text" name="brand" id="brand" required><br>
+        <input type="text" name="brand" id="brand" 
+        value="<%= locals.formData ? locals.formData.brand : '' %>" required><br>
         <label for="model">Model:</label>
-        <input type="text" name="model" id="model" required><br>
+        <input type="text" name="model" id="model" 
+        value="<%= locals.formData ? locals.formData.model : '' %>" required><br>
         <label for="instrument_type_id">Instrument Type:</label>
         <select name="instrument_type_id" id="instrument_type_id" required>
-            <option value="" disabled selected>Select an instrument type</option>
+            <option value="" disabled>Select an instrument type</option>
             <% instrumentTypes.forEach((instrumentType) => { %>
-                <option value="<%= instrumentType.id %>"><%= instrumentType.name %></option>
+                <option value="<%= instrumentType.id %>" <%= locals.formData && locals.formData.instrument_type_id == instrumentType.id ? 'selected' : '' %>>
+                    <%= instrumentType.name %>
+                </option>
             <% }) %>
         </select><br>
         <label for="description">Description:</label>
-        <textarea name="description" id="description" rows="5" required></textarea><br>
+        <textarea name="description" id="description" rows="5" required><%= locals.formData ? locals.formData.description : '' %></textarea><br>
         <label for="price">Price:</label>
-        <input type="number" name="price" id="price" min="0.01" step="0.01" required><br>
+        <input type="number" name="price" id="price" min="0.01" step="0.01" 
+        value="<%= locals.formData ? locals.formData.price : '' %>" required><br>
         <label for="stock_quantity">Stock Quantity:</label>
-        <input type="number" name="stock_quantity" id="stock_quantity" min="0" step="1" required><br>
+        <input type="number" name="stock_quantity" id="stock_quantity" min="0" step="1" 
+        value="<%= locals.formData ? locals.formData.stock_quantity : '' %>" required><br>
         <button type="submit">Add Instrument</button>
     </form>
 </body>

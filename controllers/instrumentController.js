@@ -1,4 +1,5 @@
 import { getInstrumentById, getAllInstrumentTypes, insertInstrument, updateInstrument, deleteInstrument } from '../db/queries.js';
+import { validationResult } from 'express-validator';
 
 export async function instrumentsGet(req, res) {
     const instrumentId = req.params.instrumentId;
@@ -20,6 +21,18 @@ export async function instrumentNewGet(req,res){
 }
 
 export async function instrumentNewPost(req,res){
+    const errors = validationResult(req);
+
+    if(!errors.isEmpty()){
+        const instrumentTypes = await getAllInstrumentTypes();
+
+        return res.status(400).render('instrumentForm', {
+            instrumentTypes: instrumentTypes,
+            errors: errors.array(),
+            formData: req.body
+        });
+    }
+
     const instrumentData = req.body;
 
     const instrument = await insertInstrument(instrumentData);
