@@ -58,6 +58,25 @@ export async function instrumentUpdateGet(req,res){
 
 export async function instrumentUpdatePost(req,res){
     const instrumentId = req.params.instrumentId;
+    const instrument = await getInstrumentById(instrumentId);
+
+    if (!instrument) {
+        return res.status(404).send('Instrument not found');
+    }
+
+    const errors = validationResult(req);
+
+    if(!errors.isEmpty()){
+        const instrumentTypes = await getAllInstrumentTypes();
+
+        return res.status(400).render('instrumentEditForm', {
+            instrument: instrument,
+            instrumentTypes: instrumentTypes,
+            errors: errors.array(),
+            formData: req.body
+        });
+    }
+
     const instrumentData = req.body;
 
     const updatedInstrument = await updateInstrument(instrumentId, instrumentData);
