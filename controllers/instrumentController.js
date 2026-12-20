@@ -6,7 +6,9 @@ export async function instrumentsGet(req, res) {
     const instrument = await getInstrumentById(instrumentId);
 
     if (!instrument) {
-        return res.status(404).send('Instrument not found');
+        return res.status(404).render('404', {
+            message: 'Instrument not found'
+        });
     }
 
     res.render('instrument', {
@@ -45,7 +47,9 @@ export async function instrumentUpdateGet(req,res){
     const instrument = await getInstrumentById(instrumentId);
 
     if (!instrument) {
-        return res.status(404).send('Instrument not found');
+        return res.status(404).render('404', {
+            message: 'Instrument not found'
+        });
     }
 
     const instrumentTypes = await getAllInstrumentTypes();
@@ -61,7 +65,9 @@ export async function instrumentUpdatePost(req,res){
     const instrument = await getInstrumentById(instrumentId);
 
     if (!instrument) {
-        return res.status(404).send('Instrument not found');
+        return res.status(404).render('404', {
+            message: 'Instrument not found'
+        });
     }
 
     const errors = validationResult(req);
@@ -82,7 +88,9 @@ export async function instrumentUpdatePost(req,res){
     const updatedInstrument = await updateInstrument(instrumentId, instrumentData);
 
     if(!updatedInstrument){
-        return res.status(404).send('Instrument not found');
+        return res.status(404).render('404', {
+            message: 'Instrument not found'
+        });
     }
 
     res.redirect(`/instruments/${updatedInstrument.id}`);
@@ -94,7 +102,9 @@ export async function instrumentDeletePost(req,res){
     const instrument = await getInstrumentById(instrumentId);
 
     if (!instrument) {
-        return res.status(404).send('Instrument not found');
+        return res.status(404).render('404', {
+            message: 'Instrument not found'
+        });
     }
 
     await deleteInstrument(instrumentId);
