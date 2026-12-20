@@ -1,48 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="/styles.css">
-	<title>Edit Instrument</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Edit <%= instrument.brand %> <%= instrument.model %> - Instrument Inventory</title>
 </head>
 <body>
-	<h1>Edit Instrument</h1>
+    <main>
+        <h1>Edit instrument</h1>
 
-	<% if (locals.errors) { %>
-		<ul>
-			<% locals.errors.forEach((error) => { %>
-				<li><%= error.msg %></li>
-			<% }) %>    
-		</ul>
-	<% } %>
+        <% if (locals.errors) { %>
+            <div role="alert">
+                <p>Please fix the following:</p>
+                <ul>
+                    <% locals.errors.forEach((error) => { %>
+                        <li><%= error.msg %></li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
 
-	<form action="/instruments/<%= instrument.id %>/update" method="POST">
-		<label for="brand">Brand:</label>
-		<input type="text" name="brand" id="brand" value="<%= locals.formData ? locals.formData.brand : instrument.brand %>" required><br>
+        <form action="/instruments/<%= instrument.id %>/update" method="POST">
+            <div>
+                <label for="brand">Brand</label>
+                <input type="text" name="brand" id="brand" value="<%= locals.formData ? locals.formData.brand : instrument.brand %>" required>
+            </div>
+            <div>
+                <label for="model">Model</label>
+                <input type="text" name="model" id="model" value="<%= locals.formData ? locals.formData.model : instrument.model %>" required>
+            </div>
+            <div>
+                <label for="instrument_type_id">Instrument type</label>
+                <select name="instrument_type_id" id="instrument_type_id" required>
+                    <% instrumentTypes.forEach((instrumentType) => { %>
+                        <option value="<%= instrumentType.id %>" <%= (locals.formData ? locals.formData.instrument_type_id : instrument.instrument_type_id) == instrumentType.id ? 'selected' : '' %>>
+                            <%= instrumentType.name %>
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+            <div>
+                <label for="description">Description</label>
+                <textarea name="description" id="description" rows="5" required><%= locals.formData ? locals.formData.description : instrument.description %></textarea>
+            </div>
+            <div>
+                <label for="price">Unit price</label>
+                <input type="number" name="price" id="price" value="<%= locals.formData ? locals.formData.price : instrument.price %>" min="0.01" step="0.01" required>
+            </div>
+            <div>
+                <label for="stock_quantity">Quantity in stock</label>
+                <input type="number" name="stock_quantity" id="stock_quantity" value="<%= locals.formData ? locals.formData.stock_quantity : instrument.stock_quantity %>" min="0" step="1" required>
+            </div>
 
-		<label for="model">Model:</label>
-		<input type="text" name="model" id="model" value="<%= locals.formData ? locals.formData.model : instrument.model %>" required><br>
-
-		<label for="instrument_type_id">Instrument Type:</label>
-		<select name="instrument_type_id" id="instrument_type_id" required>
-			<% instrumentTypes.forEach((instrumentType) => { %>
-				<option value="<%= instrumentType.id %>" <%= (locals.formData ? locals.formData.instrument_type_id : instrument.instrument_type_id) == instrumentType.id ? 'selected' : '' %>>
-					<%= instrumentType.name %>
-				</option>
-			<% }) %>
-		</select><br>
-
-		<label for="description">Description:</label>
-		<textarea name="description" id="description" rows="5" required><%= locals.formData ? locals.formData.description : instrument.description %></textarea><br>
-
-		<label for="price">Price:</label>
-		<input type="number" name="price" id="price" value="<%= locals.formData ? locals.formData.price : instrument.price %>" min="0.01" step="0.01" required><br>
-
-		<label for="stock_quantity">Stock Quantity:</label>
-		<input type="number" name="stock_quantity" id="stock_quantity" value="<%= locals.formData ? locals.formData.stock_quantity : instrument.stock_quantity %>" min="0" step="1" required><br>
-
-		<button type="submit">Save Changes</button>
-	</form>
+            <button type="submit">Save changes</button>
+            <a href="/instruments/<%= instrument.id %>">Cancel</a>
+        </form>
+    </main>
 </body>
 </html>

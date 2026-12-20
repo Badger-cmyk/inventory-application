@@ -3,24 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instrument Details</title>
+    <link rel="stylesheet" href="/styles.css">
+    <title><%= instrument.brand %> <%= instrument.model %> - Instrument Inventory</title>
 </head>
 <body>
-    <a href="/categories/<%= instrument.category_id %>">Back to Category</a>
+    <header>
+        <nav aria-label="Breadcrumb">
+            <a href="/categories/<%= instrument.category_id %>">Back to <%= instrument.category %></a>
+        </nav>
+        <h1><%= instrument.brand %> <%= instrument.model %></h1>
+    </header>
 
-    <h1><%= instrument.brand %> <%= instrument.model %></h1>
-    <p><%= instrument.instrument_type %></p>
-    <p><%= instrument.category %></p>
-    <p><%= instrument.description %></p>
-    <p><%= instrument.price %></p>
-    <p><%= instrument.stock_quantity %> units in stock</p>
-    <a href="/instruments/<%= instrument.id %>/update">Edit Instrument</a>
-    <form 
-        action="/instruments/<%= instrument.id %>/delete" 
-        method="POST"
-        onsubmit="return confirm('Are you sure you want to delete this instrument?');"
-    >
-        <button type="submit">Delete Instrument</button>
-    </form>
+    <main>
+        <dl>
+            <dt>Category</dt>
+            <dd><%= instrument.category %></dd>
+            <dt>Type</dt>
+            <dd><%= instrument.instrument_type %></dd>
+            <dt>Description</dt>
+            <dd><%= instrument.description %></dd>
+            <dt>Unit price</dt>
+            <dd><%= instrument.price %></dd>
+            <dt>In stock</dt>
+            <dd>
+                <%= instrument.stock_quantity %>
+                <% if (instrument.stock_quantity === 0) { %> - Out of stock<% } %>
+            </dd>
+        </dl>
+
+        <a href="/instruments/<%= instrument.id %>/update">Edit instrument</a>
+
+        <form
+            action="/instruments/<%= instrument.id %>/delete"
+            method="POST"
+            onsubmit="return confirm('Delete this instrument from the inventory? This cannot be undone.');"
+        >
+            <button type="submit">Delete instrument</button>
+        </form>
+    </main>
 </body>
 </html>

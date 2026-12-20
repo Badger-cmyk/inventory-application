@@ -4,16 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/styles.css">
-    <title>Instrument Store</title>
+    <title>Instrument Inventory</title>
 </head>
 <body>
-    <h1>Welcome to the Instrument Store!</h1>
-    <% categories.forEach((category) => { %>
-        <h2>
-            <a href="/categories/<%= category.id %>">
-                <%= category.name %>
-            </a>
-        </h2>
-    <% }) %>
+    <header>
+        <h1>Instrument Inventory</h1>
+        <nav aria-label="Inventory actions">
+            <a href="/instruments/new">Add instrument</a>
+        </nav>
+    </header>
+
+    <main>
+        <p>
+            View stock by category, add new instruments, and update quantities on hand.
+        </p>
+
+        <section aria-labelledby="categories-heading">
+            <h2 id="categories-heading">Categories</h2>
+
+            <% if(categories.length === 0) { %>
+                <p>No categories yet.</p>
+            <% } else { %>
+                <ul class="categories">
+                    <% categories.forEach((category) => { %>
+                        <li>
+                            <a href="/categories/<%= category.id %>">
+                                <%= category.name %>
+                            </a>
+                        </li>
+                    <% }) %>
+                </ul>
+            <% } %>
+        </section>
+    </main>
+
+    <footer>
+        <p>Instrument Inventory Management</p>
+    </footer>
+   
 </body>
 </html>

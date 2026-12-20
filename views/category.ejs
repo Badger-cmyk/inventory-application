@@ -4,26 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/styles.css">
-    <title>Instrument Store</title>
+    <title><%= categoryName %> - Instrument Inventory</title>
 </head>
 <body>
-    <a href="/">Back to Home</a>
-    <h1><%= categoryName %></h1>
+    <header>
+        <nav aria-label="Breadcrumb">
+            <a href="/">Back to categories</a>
+        </nav>
+        <h1><%= categoryName %></h1>
+        <a href="/instruments/new">Add instrument</a>
+    </header>
 
-    <% if(message) { %>
-        <p><%= message %></p>
-    <% } %>
+    <main>
+        <% if (message) { %>
+            <p><%= message %></p>
+        <% } %>
 
-    <% categoryInstruments.forEach((instrument) => { %>
-        <div class="instrument">
-            <a href="/instruments/<%= instrument.id %>">
-                <h2><%= instrument.brand %> <%= instrument.model %></h2>
-            </a>
-            <p>Type: <%= instrument.instrument_type %></p>
-            <p>Category: <%= instrument.category %></p>
-            <p>Price: <%= instrument.price %></p>
-            <p>Stock: <%= instrument.stock_quantity %></p>
-        </div>
-    <% }) %>
+        <ul class="instruments">
+            <% categoryInstruments.forEach((instrument) => { %>
+                <li class="instrument">
+                    <h2>
+                        <a href="/instruments/<%= instrument.id %>">
+                            <%= instrument.brand %> <%= instrument.model %>
+                        </a>
+                    </h2>
+                    <dl>
+                        <dt>Type</dt>
+                        <dd><%= instrument.instrument_type %></dd>
+                        <dt>Unit price</dt>
+                        <dd>GH₵<%= instrument.price %></dd>
+                        <dt>In stock</dt>
+                        <dd>
+                            <%= instrument.stock_quantity %>
+                            <% if (instrument.stock_quantity === 0) { %> - Out of stock<% } %>
+                        </dd>
+                    </dl>
+                </li>
+            <% }) %>
+        </ul>
+    </main>
 </body>
 </html>
