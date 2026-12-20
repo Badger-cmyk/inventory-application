@@ -1,4 +1,5 @@
-import { getCategoryById, getInstrumentsByCategory } from '../db/queries.js';
+import { getCategoryById, getInstrumentsByCategory, insertCategory } from '../db/queries.js';
+import { validationResult, matchedData } from 'express-validator';
 
 export async function categoryGet(req, res) {
     const category = await getCategoryById(req.params.categoryId);
@@ -13,7 +14,7 @@ export async function categoryGet(req, res) {
     let message = null;
 
     if (categoryInstruments.length === 0) {
-        message = 'No instruments found in this category.';
+        message = 'No instruments in this category yet';
     }
 
     res.render('category', {
@@ -21,4 +22,24 @@ export async function categoryGet(req, res) {
         categoryName: category.name,
         message: message
     });
+}
+
+export function categoryNewGet(req,res){
+    res.render('categoryForm');
+}
+
+export async function categoryNewPost(req,res){
+    const errors = validationResult(req);
+
+    if(!errors.isEmpty()){
+        return res.status(400).render('categoryForm', {
+            errors: errors.array(),
+            formData: req.body
+        });
+    }
+
+    const { name } = matchedData(req);
+    const category = await insertCategory(name);
+
+    res.redirect(`/categories/${category.id}`);
 }

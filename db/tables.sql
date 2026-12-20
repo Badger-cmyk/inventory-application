@@ -18,3 +18,5 @@ CREATE TABLE instruments (
     stock_quantity INTEGER NOT NULL CHECK (stock_quantity >= 0),
     instrument_type_id INTEGER NOT NULL REFERENCES instrument_types(id)
 );
+
+CREATE UNIQUE INDEX categories_name_unique ON categories (LOWER(name));

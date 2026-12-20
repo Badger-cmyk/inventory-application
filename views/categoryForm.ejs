@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Add Category - Instrument Inventory</title>
+</head>
+<body>
+    <main>
+        <h1>Add category</h1>
+
+        <% if (locals.errors) { %>
+            <div role="alert">
+                <p>Please fix the following:</p>
+                <ul>
+                    <% locals.errors.forEach((error) => { %>
+                        <li><%= error.msg %></li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
+
+        <form action="/categories/new" method="POST">
+            <div>
+                <label for="name">Category name</label>
+                <input type="text" name="name" id="name"
+                    value="<%= locals.formData ? locals.formData.name : '' %>" required>
+            </div>
+
+            <button type="submit">Add category</button>
+            <a href="/">Cancel</a>
+        </form>
+    </main>
+</body>
+</html>
