@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import indexRouter from './routes/indexRouter.js';
 import categoryRouter from './routes/categoryRouter.js';
 import instrumentRouter from './routes/instrumentRouter.js';
+import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -27,6 +28,7 @@ app.use('/instruments', instrumentRouter);
 app.use((req,res) => {
   res.status(404).render('404')
 });
+app.use(errorHandler);
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
