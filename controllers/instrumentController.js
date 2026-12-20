@@ -1,5 +1,5 @@
 import { getInstrumentById, getAllInstrumentTypes, insertInstrument, updateInstrument, deleteInstrument } from '../db/queries.js';
-import { validationResult } from 'express-validator';
+import { validationResult, matchedData } from 'express-validator';
 
 export async function instrumentsGet(req, res) {
     const instrumentId = req.params.instrumentId;
@@ -33,7 +33,7 @@ export async function instrumentNewPost(req,res){
         });
     }
 
-    const instrumentData = req.body;
+    const instrumentData = matchedData(req);
 
     const instrument = await insertInstrument(instrumentData);
 
@@ -77,7 +77,7 @@ export async function instrumentUpdatePost(req,res){
         });
     }
 
-    const instrumentData = req.body;
+    const instrumentData = matchedData(req);
 
     const updatedInstrument = await updateInstrument(instrumentId, instrumentData);
 

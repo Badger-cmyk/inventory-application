@@ -1,4 +1,5 @@
-import { body, validationResult } from 'express-validator';
+import { body } from 'express-validator';
+import { getInstrumentTypeById } from '../db/queries.js';
 
 export const validateInstrument = [
     body('brand')
@@ -19,7 +20,16 @@ export const validateInstrument = [
         .notEmpty()
         .withMessage('Instrument type is required')
         .isInt({ min: 1 })
-        .withMessage('Instrument type must be a valid integer'),
+        .withMessage('Instrument type must be a valid integer')
+        .custom(async (instrumentTypeId) => {
+            const instrumentType = await getInstrumentTypeById(instrumentTypeId);
+
+            if(!instrumentType){
+                throw new Error('Selected instrument type does not exist');
+            }
+
+            return true;
+        }),
 
     body('description')
         .trim()
