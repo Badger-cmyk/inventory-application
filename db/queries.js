@@ -173,6 +173,26 @@ async function insertCategory(name){
     return rows[0];
 }
 
+async function getInstrumentTypeByNameInCategory(categoryId, name){
+    const query = `
+        SELECT * FROM instrument_types
+        WHERE category_id = $1 AND LOWER(name) = LOWER($2);
+    `;
+
+    const { rows } = await pool.query(query, [categoryId, name]);
+    return rows[0];
+}
+
+async function insertInstrumentType(categoryId,name){
+    const query = `
+        INSERT INTO instrument_types (name, category_id)
+        VALUES ($1, $2)
+        RETURNING id;
+    `;
+
+    const { rows } = await pool.query(query, [name, categoryId]);
+    return rows[0];
+}
 
 
 export {
@@ -187,5 +207,7 @@ export {
     deleteInstrument,
     getInstrumentTypeById,
     getCategoryByName,
-    insertCategory
+    insertCategory,
+    getInstrumentTypeByNameInCategory,
+    insertInstrumentType
 };

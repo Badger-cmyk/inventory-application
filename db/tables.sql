@@ -9,6 +9,9 @@ CREATE TABLE instrument_types (
     category_id INTEGER NOT NULL REFERENCES categories(id)
 );
 
+CREATE UNIQUE INDEX instrument_types_category_name_unique
+    ON instrument_types (category_id, LOWER(name));  
+
 CREATE TABLE instruments (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     brand VARCHAR(100) NOT NULL,

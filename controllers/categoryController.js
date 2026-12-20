@@ -20,6 +20,7 @@ export async function categoryGet(req, res) {
     res.render('category', {
         categoryInstruments: categoryInstruments,
         categoryName: category.name,
+        categoryId: category.id,
         message: message
     });
 }
