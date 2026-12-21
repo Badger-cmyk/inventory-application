@@ -12,9 +12,11 @@
             <a href="/">Back to categories</a>
         </nav>
         <h1><%= categoryName %></h1>
-        <a href="/instruments/new">Add instrument</a>
-        <a href="/categories/<%= categoryId %>/types/new">Add instrument type</a>
-        <a href="/categories/<%= categoryId %>/update">Edit category</a>
+        <nav aria-label="Category actions">
+            <a href="/instruments/new">Add instrument</a>
+            <a href="/categories/<%= categoryId %>/types/new">Add instrument type</a>
+            <a href="/categories/<%= categoryId %>/update">Edit category</a>
+        </nav>
     </header>
 
     <main>
@@ -26,7 +28,17 @@
             <% } else { %>
                 <ul>
                     <% instrumentTypes.forEach((type) => { %>
-                        <li><%= type.name %></li>
+                        <li>
+                            <%= type.name %>
+                            <form
+                                action="/categories/<%= categoryId %>/types/<%= type.id %>/delete"
+                                method="POST"
+                                data-confirm="Delete <%= type.name %>? This cannot be undone."
+                                onsubmit="return confirm(this.dataset.confirm);"
+                            >
+                                <button type="submit">Delete <%= type.name %></button>
+                            </form>
+                        </li>
                     <% }) %>
                 </ul>
             <% } %>

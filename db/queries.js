@@ -18,7 +18,8 @@ async function getAllInstruments(){
 
 async function getAllCategories(){
     const query = `
-        SELECT * FROM categories;
+        SELECT * FROM categories
+        ORDER BY name;
     `
     const { rows } = await pool.query(query);
     return rows;
@@ -45,7 +46,8 @@ async function getInstrumentsByCategory(categoryId){
             ON instruments.instrument_type_id = instrument_types.id
         JOIN categories
             ON instrument_types.category_id = categories.id
-        WHERE categories.id = $1;
+        WHERE categories.id = $1
+        ORDER BY instruments.brand, instruments.model;
     `
     const { rows } = await pool.query(query, [categoryId]);
     return rows;
@@ -71,7 +73,8 @@ async function getInstrumentById(instrumentId){
 
 async function getAllInstrumentTypes(){
     const query = `
-        SELECT * FROM instrument_types;
+        SELECT * FROM instrument_types
+        ORDER BY name;
     `
     const { rows } = await pool.query(query);
     return rows;
@@ -228,6 +231,28 @@ async function countInstrumentTypesInCategory(categoryId){
     return rows[0].count
 }
 
+async function countInstrumentsByType(instrumentTypeId){
+    const query = `
+        SELECT COUNT(*)::int AS count
+        FROM instruments
+        WHERE instrument_type_id = $1;
+    `;
+
+    const { rows } = await pool.query(query, [instrumentTypeId]);
+    return rows[0].count;
+}
+
+async function deleteInstrumentType(instrumentTypeId){
+    const query = `
+        DELETE FROM instrument_types
+        WHERE id = $1
+        RETURNING id;
+    `;
+
+    const { rows } = await pool.query(query, [instrumentTypeId]);
+    return rows[0];
+}
+
 async function deleteCategory(categoryId){
     const query = `
         DELETE FROM categories
@@ -257,5 +282,7 @@ export {
     getInstrumentTypesByCategory,
     updateCategory,
     countInstrumentTypesInCategory,
-    deleteCategory
+    deleteCategory,
+    countInstrumentsByType,
+    deleteInstrumentType
 };
