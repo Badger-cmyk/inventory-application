@@ -1,4 +1,4 @@
-import { getCategoryById, getInstrumentsByCategory, insertCategory } from '../db/queries.js';
+import { getCategoryById, getInstrumentsByCategory, insertCategory, getInstrumentTypesByCategory } from '../db/queries.js';
 import { validationResult, matchedData } from 'express-validator';
 
 export async function categoryGet(req, res) {
@@ -11,6 +11,7 @@ export async function categoryGet(req, res) {
     }
 
     const categoryInstruments = await getInstrumentsByCategory(req.params.categoryId);
+    const instrumentTypes = await getInstrumentTypesByCategory(req.params.categoryId);
     let message = null;
 
     if (categoryInstruments.length === 0) {
@@ -19,6 +20,7 @@ export async function categoryGet(req, res) {
 
     res.render('category', {
         categoryInstruments: categoryInstruments,
+        instrumentTypes: instrumentTypes,
         categoryName: category.name,
         categoryId: category.id,
         message: message
