@@ -57,7 +57,7 @@
                 <textarea name="description" id="description" rows="5" required><%= locals.formData ? locals.formData.description : '' %></textarea>
             </div>
             <div>
-                <label for="price">Unit price</label>
+                <label for="price">Unit price (GH₵)</label>
                 <input type="number" name="price" id="price" min="0.01" step="0.01"
                     value="<%= locals.formData ? locals.formData.price : '' %>" required>
             </div>
