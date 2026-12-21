@@ -31,14 +31,23 @@
                 <input type="text" name="model" id="model" value="<%= locals.formData ? locals.formData.model : instrument.model %>" required>
             </div>
             <div>
-                <label for="instrument_type_id">Instrument type</label>
-                <select name="instrument_type_id" id="instrument_type_id" required>
-                    <% instrumentTypes.forEach((instrumentType) => { %>
-                        <option value="<%= instrumentType.id %>" <%= (locals.formData ? locals.formData.instrument_type_id : instrument.instrument_type_id) == instrumentType.id ? 'selected' : '' %>>
-                            <%= instrumentType.name %>
-                        </option>
-                    <% }) %>
-                </select>
+                <% if (typeGroups.length === 0) { %>
+                    <p>No instrument types yet. <a href="/">Add one from a category page</a>.</p>
+                <% } else { %>
+                    <label for="instrument_type_id">Instrument type</label>
+                    <select name="instrument_type_id" id="instrument_type_id" aria-describedby="instrument-type-hint" required>
+                        <% typeGroups.forEach((group) => { %>
+                            <optgroup label="<%= group.category %>">
+                                <% group.types.forEach((instrumentType) => { %>
+                                    <option value="<%= instrumentType.id %>" <%= (locals.formData ? locals.formData.instrument_type_id : instrument.instrument_type_id) == instrumentType.id ? 'selected' : '' %>>
+                                        <%= instrumentType.name %>
+                                    </option>
+                                <% }) %>
+                            </optgroup>
+                        <% }) %>
+                    </select>
+                    <p id="instrument-type-hint">Don't see the type you need? Add it from its category page.</p>
+                <% } %>
             </div>
             <div>
                 <label for="description">Description</label>

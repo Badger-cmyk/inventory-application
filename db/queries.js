@@ -73,8 +73,13 @@ async function getInstrumentById(instrumentId){
 
 async function getAllInstrumentTypes(){
     const query = `
-        SELECT * FROM instrument_types
-        ORDER BY name;
+        SELECT 
+            instrument_types.*,
+            categories.name AS category
+        FROM instrument_types
+        JOIN categories
+            ON instrument_types.category_id = categories.id
+        ORDER BY categories.name, instrument_types.name;
     `
     const { rows } = await pool.query(query);
     return rows;

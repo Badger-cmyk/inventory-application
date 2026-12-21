@@ -1,5 +1,6 @@
 import { getInstrumentById, getAllInstrumentTypes, insertInstrument, updateInstrument, deleteInstrument } from '../db/queries.js';
 import { validationResult, matchedData } from 'express-validator';
+import { groupTypesByCategory } from '../utils/groupTypesByCategory.js';
 
 export async function instrumentsGet(req, res) {
     const instrumentId = req.params.instrumentId;
@@ -19,7 +20,9 @@ export async function instrumentsGet(req, res) {
 export async function instrumentNewGet(req,res){
     const instrumentTypes = await getAllInstrumentTypes();
 
-    res.render('instrumentForm', {instrumentTypes: instrumentTypes});
+    res.render('instrumentForm', {
+        typeGroups: groupTypesByCategory(instrumentTypes)
+    });
 }
 
 export async function instrumentNewPost(req,res){
@@ -29,7 +32,7 @@ export async function instrumentNewPost(req,res){
         const instrumentTypes = await getAllInstrumentTypes();
 
         return res.status(400).render('instrumentForm', {
-            instrumentTypes: instrumentTypes,
+            typeGroups: groupTypesByCategory(instrumentTypes),
             errors: errors.array(),
             formData: req.body
         });
@@ -56,7 +59,7 @@ export async function instrumentUpdateGet(req,res){
 
     res.render('instrumentEditForm', {
         instrument: instrument,
-        instrumentTypes: instrumentTypes
+        typeGroups: groupTypesByCategory(instrumentTypes)
     });
 }
 
@@ -77,7 +80,7 @@ export async function instrumentUpdatePost(req,res){
 
         return res.status(400).render('instrumentEditForm', {
             instrument: instrument,
-            instrumentTypes: instrumentTypes,
+            typeGroups: groupTypesByCategory(instrumentTypes),
             errors: errors.array(),
             formData: req.body
         });
