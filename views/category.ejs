@@ -64,6 +64,14 @@
                 <% }) %>
             </ul>
         </section>
+
+        <form
+            action="/categories/<%= categoryId %>/delete"
+            method="POST"
+            onsubmit="return confirm('Delete this category? This cannot be undone.');"
+        >
+            <button type="submit">Delete category</button>
+        </form>
     </main>
 </body>
 </html>

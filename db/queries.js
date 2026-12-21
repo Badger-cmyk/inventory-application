@@ -217,6 +217,27 @@ async function updateCategory(categoryId,name){
     return rows[0];
 }
 
+async function countInstrumentTypesInCategory(categoryId){
+    const query = `
+        SELECT COUNT(*)::int AS count
+        FROM instrument_types
+        WHERE category_id = $1;
+    `;
+
+    const { rows } = await pool.query(query, [categoryId]);
+    return rows[0].count
+}
+
+async function deleteCategory(categoryId){
+    const query = `
+        DELETE FROM categories
+        WHERE id = $1
+        RETURNING id;
+    `;
+
+    const { rows } = await pool.query(query, [categoryId]);
+    return rows[0];
+}
 
 export {
     getAllInstruments,
@@ -234,5 +255,7 @@ export {
     getInstrumentTypeByNameInCategory,
     insertInstrumentType,
     getInstrumentTypesByCategory,
-    updateCategory
+    updateCategory,
+    countInstrumentTypesInCategory,
+    deleteCategory
 };

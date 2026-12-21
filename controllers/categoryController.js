@@ -1,4 +1,4 @@
-import { getCategoryById, getInstrumentsByCategory, insertCategory, getInstrumentTypesByCategory, updateCategory } from '../db/queries.js';
+import { getCategoryById, getInstrumentsByCategory, insertCategory, getInstrumentTypesByCategory, updateCategory, countInstrumentTypesInCategory, deleteCategory } from '../db/queries.js';
 import { validationResult, matchedData } from 'express-validator';
 
 export async function categoryGet(req, res) {
@@ -93,4 +93,21 @@ export async function categoryUpdatePost(req,res){
     }
 
     res.redirect(`/categories/${updatedCategory.id}`);
+}
+
+export async function categoryDeletePost(req,res){
+    const category = res.locals.category;
+    const typeCount = await countInstrumentTypesInCategory(category.id);
+
+    if(typeCount > 0){
+        return res.status(409).render('cannotDelete', {
+            message: `${category.name} still has ${typeCount} instrument type${typeCount === 1 ? '' : 's'}. Remove ${typeCount === 1 ? 'it' : 'them'} before deleting the category.`,
+            backHref: `/categories/${category.id}`,
+            backText: `Back to ${category.name}`
+        });
+    }
+
+    await deleteCategory(category.id);
+
+    res.redirect('/');
 }
