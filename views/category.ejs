@@ -30,6 +30,7 @@
                     <% instrumentTypes.forEach((type) => { %>
                         <li>
                             <%= type.name %>
+                            <a href="/categories/<%= categoryId %>/types/<%= type.id %>/update">Edit <%= type.name %></a>
                             <form
                                 action="/categories/<%= categoryId %>/types/<%= type.id %>/delete"
                                 method="POST"
@@ -80,7 +81,8 @@
         <form
             action="/categories/<%= categoryId %>/delete"
             method="POST"
-            onsubmit="return confirm('Delete this category? This cannot be undone.');"
+            data-confirm="Delete this category? This cannot be undone."
+            onsubmit="return confirm(this.dataset.confirm);"
         >
             <button type="submit">Delete category</button>
         </form>

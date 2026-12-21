@@ -197,6 +197,18 @@ async function insertInstrumentType(categoryId,name){
     return rows[0];
 }
 
+async function updateInstrumentType(typeId, name){
+    const query = `
+        UPDATE instrument_types
+        SET name = $2
+        WHERE id = $1
+        RETURNING id;
+    `;
+
+    const { rows } = await pool.query(query, [typeId, name]);
+    return rows[0];
+}
+
 async function getInstrumentTypesByCategory(categoryId){
     const query = `
         SELECT * FROM instrument_types
@@ -279,6 +291,7 @@ export {
     insertCategory,
     getInstrumentTypeByNameInCategory,
     insertInstrumentType,
+    updateInstrumentType,
     getInstrumentTypesByCategory,
     updateCategory,
     countInstrumentTypesInCategory,

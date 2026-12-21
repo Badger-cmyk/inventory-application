@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Edit Instrument Type - Instrument Inventory</title>
+</head>
+<body>
+    <main>
+        <h1>Edit instrument type</h1>
+
+        <% if (locals.errors) { %>
+            <div role="alert">
+                <p>Please fix the following:</p>
+                <ul>
+                    <% locals.errors.forEach((error) => { %>
+                        <li><%= error.msg %></li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
+
+        <form action="/categories/<%= category.id %>/types/<%= instrumentType.id %>/update" method="POST">
+            <div>
+                <label for="name">Type name</label>
+                <input type="text" name="name" id="name"
+                    value="<%= locals.formData ? locals.formData.name : instrumentType.name %>" required>
+            </div>
+
+            <button type="submit">Save changes</button>
+            <a href="/categories/<%= category.id %>">Cancel</a>
+        </form>
+    </main>
+</body>
+</html>
