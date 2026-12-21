@@ -1,7 +1,7 @@
 import { Router } from 'express';
 
-import { categoryGet, categoryNewGet, categoryNewPost } from '../controllers/categoryController.js';
-import { validateCategory } from '../middleware/categoryValidator.js';
+import { categoryGet, categoryNewGet, categoryNewPost, categoryUpdateGet, categoryUpdatePost } from '../controllers/categoryController.js';
+import { validateCategory , validateCategoryUpdate} from '../middleware/categoryValidator.js';
 import { typeNewGet, typeNewPost } from '../controllers/typeController.js';
 import { loadCategory } from '../middleware/loadCategory.js';
 import { validateInstrumentType } from '../middleware/typeValidator.js';
@@ -10,7 +10,9 @@ const categoryRouter = Router();
 
 categoryRouter.get('/new', categoryNewGet);
 categoryRouter.post('/new', validateCategory, categoryNewPost);
-categoryRouter.get('/:categoryId', categoryGet);
+categoryRouter.get('/:categoryId', loadCategory, categoryGet);
+categoryRouter.get('/:categoryId/update', loadCategory, categoryUpdateGet);
+categoryRouter.post('/:categoryId/update', loadCategory, validateCategoryUpdate, categoryUpdatePost);
 categoryRouter.get('/:categoryId/types/new', loadCategory, typeNewGet);
 categoryRouter.post('/:categoryId/types/new', loadCategory, validateInstrumentType, typeNewPost);
 

@@ -205,6 +205,18 @@ async function getInstrumentTypesByCategory(categoryId){
     return rows;
 }
 
+async function updateCategory(categoryId,name){
+    const query = `
+        UPDATE categories
+        SET name = $1
+        WHERE id = $2
+        RETURNING id;
+    `;
+
+    const { rows } = await pool.query(query, [name, categoryId]);
+    return rows[0];
+}
+
 
 export {
     getAllInstruments,
@@ -221,5 +233,6 @@ export {
     insertCategory,
     getInstrumentTypeByNameInCategory,
     insertInstrumentType,
-    getInstrumentTypesByCategory
+    getInstrumentTypesByCategory,
+    updateCategory
 };
